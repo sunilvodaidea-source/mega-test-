@@ -267,7 +267,7 @@ onAuthStateChanged(auth,async user=>{
  isAdmin=isCorrectAdmin(user);
  $("adminPanel").hidden=!isAdmin;
  $("adminLoginBtn").textContent=isAdmin?"✅ Admin Settings":"🔐 Admin Login";
- if(isAdmin)await loadMegaSettings();
+ await loadMegaSettings();
 });
 
 $("closeAdminBtn").onclick=()=>{$("adminPanel").hidden=true;};
