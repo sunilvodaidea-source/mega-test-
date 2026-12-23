@@ -288,11 +288,7 @@ $("logoutBtn").onclick=async()=>{
 // IMAGE DISPLAY
 function showMegaImage(link){
  $("mega").href=link||"#";
- if(link){
-  $("megaPhoto").src="/api/mega-image?url="+encodeURIComponent(link);
- }else{
-  $("megaPhoto").removeAttribute("src");
- }
+ $("megaPhoto").src="corner.jpg";
 }
 
 // LOAD MEGA SETTINGS
