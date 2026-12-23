@@ -1,153 +1,500 @@
+
 <!DOCTYPE html>
 <html lang="kn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು 🎉</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;overflow:hidden;background:linear-gradient(45deg,#ff0080,#7928ca,#0070f3,#00dfd8,#ffcf00);background-size:400% 400%;animation:d 8s infinite}
-@keyframes d{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
-.s,.b{position:fixed;z-index:1;pointer-events:none;animation:f linear infinite}
-.s{color:#fff;text-shadow:0 0 10px #fff}.b{font-size:42px}
-@keyframes f{from{transform:translateY(110vh)}to{transform:translateY(-15vh)}}
-.app{position:relative;z-index:2;max-width:900px;height:100dvh;margin:auto;display:flex;flex-direction:column;background:#efeae2e8}
-header{background:linear-gradient(90deg,#ff0080,#7928ca,#0070f3);color:#fff;padding:14px 110px 14px 16px}
-h1{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:13px}
-#messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
-.msg{background:#fff;max-width:78%;padding:8px 10px;border-radius:8px}
-.me{align-self:flex-end;background:#d9fdd3}
+body{
+ margin:0;font-family:sans-serif;overflow:hidden;
+ background:linear-gradient(45deg,#ff0080,#7928ca,#0070f3,#00dfd8,#ffcf00,#ff0080);
+ background-size:400% 400%;animation:disco 8s ease infinite;
+}
+@keyframes disco{
+ 0%{background-position:0 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0 50%}
+}
+.star,.balloon{position:fixed;z-index:1;pointer-events:none;animation:float linear infinite}
+.star{color:white;text-shadow:0 0 10px white}
+.balloon{font-size:42px}
+@keyframes float{
+ from{transform:translateY(110vh) rotate(-8deg)}
+ to{transform:translateY(-15vh) rotate(8deg)}
+}
+.app{
+ position:relative;z-index:2;max-width:900px;height:100dvh;
+ margin:auto;display:flex;flex-direction:column;background:#efeae2e8;
+}
+header{
+ background:linear-gradient(90deg,#ff0080,#7928ca,#0070f3);
+ color:white;padding:14px 100px 14px 16px;
+}
+header h1{margin:0;font-size:21px}
+header p{margin:4px 0 0;font-size:13px}
+#messages{
+ flex:1;overflow-y:auto;padding:16px;
+ display:flex;flex-direction:column;gap:8px;
+}
+.msg{
+ background:white;max-width:78%;padding:8px 10px;
+ border-radius:8px;box-shadow:0 1px 2px #0003;
+}
+.msg.me{align-self:flex-end;background:#d9fdd3}
 .name{color:#d6006d;font-weight:700;font-size:13px}
-.text{white-space:pre-wrap}.time{text-align:right;color:#667781;font-size:11px}
+.text{white-space:pre-wrap;line-height:1.5}
+.time{text-align:right;color:#667781;font-size:11px}
 form{display:flex;gap:8px;padding:10px;background:#f0f2f5}
 input{border:0;border-radius:20px;padding:11px 14px;outline:none;min-width:0}
-#name{width:28%}#text{flex:1}button{border:0;cursor:pointer}
-#send{width:44px;height:44px;border-radius:50%;background:#00a884;color:#fff;flex:none}
-#music{position:fixed;z-index:5;left:12px;bottom:72px;border-radius:24px;padding:10px 14px;background:#111;color:#fff;font-weight:700}
-#mega{position:fixed;z-index:5;top:10px;right:10px;text-align:center;text-decoration:none;color:#fff;font-weight:900}
-#megaPhoto{width:72px;height:72px;border-radius:50%;border:3px solid #ffcf00;background:#ff0080 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
-#mega span{display:block;background:#ff0080;border-radius:14px;padding:2px 8px;margin-top:3px}
-@media(max-width:600px){#megaPhoto{width:56px;height:56px}.msg{max-width:88%}}
+#name{width:28%}
+#messageText{flex:1}
+button{border:0;cursor:pointer}
+#send{
+ border-radius:50%;width:44px;height:44px;
+ background:#00a884;color:white;font-size:18px;flex:none;
+}
+#music{
+ position:fixed;z-index:5;left:12px;bottom:72px;
+ border-radius:24px;padding:10px 14px;
+ background:#111;color:white;font-weight:700;
+}
+#mega{
+ position:fixed;z-index:5;top:10px;right:10px;
+ text-align:center;text-decoration:none;color:white;font-weight:900;
+}
+#mega img{
+ width:72px;height:72px;object-fit:cover;border-radius:50%;
+ border:3px solid #ffcf00;display:block;background:white;
+}
+#mega span{
+ display:block;background:#ff0080;border-radius:14px;
+ padding:2px 8px;margin-top:3px;
+}
+#adminLoginBtn{
+ position:fixed;z-index:30;bottom:12px;right:12px;
+ border-radius:22px;padding:10px 15px;
+ color:white;background:#7928ca;font-weight:bold;
+}
+#adminPanel{
+ position:fixed;z-index:40;top:95px;left:10px;right:10px;
+ max-width:340px;margin:auto;padding:15px;
+ background:white;border-radius:14px;box-shadow:0 5px 25px #0006;
+}
+#adminPanel h3{margin:0 0 12px;color:#7928ca}
+#adminPanel input{
+ width:100%;border:1px solid #ddd;margin:7px 0;border-radius:8px;
+}
+.adminButton{
+ padding:10px;border-radius:8px;background:#7928ca;
+ color:white;margin:4px 0;width:100%;
+}
+#adminStatus{font-size:13px;color:#16803c;margin:8px 0}
+#uploadStatus{font-size:13px;margin:8px 0}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ #name{width:32%}
+ .msg{max-width:88%}
+ #mega img{width:56px;height:56px}
+ header h1{font-size:18px}
+ header{padding-right:80px}
+}
 </style>
 </head>
+
 <body>
+
 <a id="mega" href="#" target="_blank" rel="noopener">
-<div id="megaPhoto">MEGA</div><span>Corner MEGA</span></a>
+ <img id="megaPhoto" alt="MEGA Photo"
+ src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23fff0d0'/%3E%3Ctext x='50%25' y='60%25' text-anchor='middle' font-size='40'%3E🎉%3C/text%3E%3C/svg%3E">
+ <span>Corner MEGA</span>
+</a>
+
 <button id="music">🎵 ಡಿಸ್ಕೋ ಮ್ಯೂಜಿಕ್</button>
-<div class="app">
-<header><h1>ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು 🎉🪩</h1>
-<p>ನಿಮ್ಮ ಹೆಸರು ಹಾಕಿ, ಎಲ್ಲರಿಗೂ ಸಂದೇಶ ಬರೆಯಿರಿ</p></header>
-<main id="messages">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</main>
-<form id="form">
-<input id="name" maxlength="40" placeholder="ನಿಮ್ಮ ಹೆಸರು" required>
-<input id="text" maxlength="500" placeholder="ಸಂದೇಶ ಬರೆಯಿರಿ" required>
-<button id="send">➤</button>
-</form>
+<button id="adminLoginBtn">🔐 Admin Login</button>
+
+<div id="adminPanel" hidden>
+ <h3>🎛️ Admin Settings</h3>
+ <div id="adminStatus">Admin ಪರಿಶೀಲನೆ</div>
+
+ <label>ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ (ಗರಿಷ್ಠ 2.5 MB)</label>
+ <input id="photoFile" type="file"
+ accept="image/jpeg,image/png,image/webp,image/gif">
+
+ <button class="adminButton" id="uploadBtn">
+ 📸 MEGA ಗೆ ಫೋಟೋ Upload
+ </button>
+
+ <div id="uploadStatus"></div>
+
+ <label>ಅಥವಾ MEGA Share Link</label>
+ <input id="megaInput" type="url" placeholder="https://mega.nz/file/...">
+
+ <button class="adminButton" id="saveMegaBtn">
+ 🔗 MEGA Link Save
+ </button>
+
+ <button class="adminButton" id="closeAdminBtn">✖ Close</button>
+ <button class="adminButton" id="logoutBtn">Logout</button>
 </div>
+
+<div class="app">
+ <header>
+  <h1>ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು 🎉🪩</h1>
+  <p>ನಿಮ್ಮ ಹೆಸರು ಹಾಕಿ, ಎಲ್ಲರಿಗೂ ಸಂದೇಶ ಬರೆಯಿರಿ</p>
+ </header>
+
+ <main id="messages">ಸಂದೇಶಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ...</main>
+
+ <form id="form">
+  <input id="name" maxlength="40" placeholder="ನಿಮ್ಮ ಹೆಸರು" required>
+  <input id="messageText" maxlength="500"
+   placeholder="ಹೊಸ ವರ್ಷದ ಸಂದೇಶ ಬರೆಯಿರಿ" required>
+  <button id="send" type="submit">➤</button>
+ </form>
+</div>
+
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp,limit}
-from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const ADMIN_EMAIL="sunilvodaidea@gmail.com";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getFirestore,collection,addDoc,onSnapshot,query,
+ orderBy,serverTimestamp,limit,doc,getDoc,setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+ getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyC27kD4MyEsG6nDtei8fAKrzIve5hkdRb0",
+ authDomain:"meta-ai-mangana-solu.firebaseapp.com",
+ projectId:"meta-ai-mangana-solu",
+ storageBucket:"meta-ai-mangana-solu.firebasestorage.app",
+ messagingSenderId:"87693568282",
+ appId:"1:87693568282:web:a24f4fe1e702434a4824a3"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
+
 const ADMIN_UID="MF3SHb6Zl9TeSkiU6EFucHwh2p03";
-const MEGA_LINK="https://shree-nudi.vercel.app/";
-const MEGA_PHOTO="mega.jpg";
-console.log("Admin:",ADMIN_EMAIL,ADMIN_UID);
+const ADMIN_EMAIL="sunilvodaidea@gmail.com";
 
-document.getElementById("mega").href=MEGA_LINK;
-const mp=document.getElementById("megaPhoto");
-if(MEGA_PHOTO.trim()){
-  const test=new Image();
-  test.onload=()=>{
-    mp.style.backgroundImage=`url("${MEGA_PHOTO.trim()}")`;
-    mp.textContent="";
-  };
-  test.src=MEGA_PHOTO.trim();
+const $=id=>document.getElementById(id);
+let isAdmin=false;
+
+function isCorrectAdmin(user){
+ return !!user &&
+ user.uid===ADMIN_UID &&
+ user.email===ADMIN_EMAIL;
 }
+
+// STARS
 for(let i=0;i<45;i++){
-  const s=document.createElement("div");
-  s.className="s";s.textContent="✦";
-  s.style.left=Math.random()*100+"vw";
-  s.style.fontSize=10+Math.random()*22+"px";
-  s.style.animationDuration=5+Math.random()*8+"s";
-  s.style.animationDelay=-Math.random()*8+"s";
-  document.body.appendChild(s);
+ const s=document.createElement("div");
+ s.className="star";s.textContent="✦";
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=10+Math.random()*22+"px";
+ s.style.animationDuration=5+Math.random()*8+"s";
+ s.style.animationDelay=-Math.random()*8+"s";
+ document.body.appendChild(s);
 }
+
+// BALLOONS
 for(let i=0;i<6;i++){
-  const b=document.createElement("div");
-  b.className="b";b.textContent="🎈";
-  b.style.left=5+i*16+"vw";
-  b.style.animationDuration=9+i+"s";
-  b.style.animationDelay=-i*2+"s";
-  document.body.appendChild(b);
+ const b=document.createElement("div");
+ b.className="balloon";b.textContent="🎈";
+ b.style.left=(5+i*16)+"vw";
+ b.style.animationDuration=9+i+"s";
+ b.style.animationDelay=-i*2+"s";
+ document.body.appendChild(b);
 }
+
+// MUSIC
 let audio,timer,playing=false;
-document.getElementById("music").onclick=()=>{
-  if(!audio)audio=new AudioContext();
-  playing=!playing;
-  document.getElementById("music").textContent=
-    playing?"⏸️ ಮ್ಯೂಜಿಕ್ ನಿಲ್ಲಿಸಿ":"🎵 ಡಿಸ್ಕೋ ಮ್ಯೂಜಿಕ್";
-  if(!playing){clearInterval(timer);return;}
-  const notes=[261.6,329.6,392,523.3,392,329.6];let i=0;
-  const beat=()=>{
-    const o=audio.createOscillator(),g=audio.createGain();
-    o.type="square";o.frequency.value=notes[i++%notes.length];
-    g.gain.setValueAtTime(.08,audio.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.22);
-    o.connect(g).connect(audio.destination);
-    o.start();o.stop(audio.currentTime+.23);
-  };
-  beat();timer=setInterval(beat,240);
+
+$("music").onclick=()=>{
+ if(!audio)audio=new AudioContext();
+ if(audio.state==="suspended")audio.resume();
+
+ playing=!playing;
+ $("music").textContent=playing?"⏸️ ಮ್ಯೂಜಿಕ್ ನಿಲ್ಲಿಸಿ":"🎵 ಡಿಸ್ಕೋ ಮ್ಯೂಜಿಕ್";
+
+ if(!playing){clearInterval(timer);return;}
+
+ const notes=[261.6,329.6,392,523.3,392,329.6];
+ let i=0;
+
+ const beat=()=>{
+  const o=audio.createOscillator();
+  const g=audio.createGain();
+  o.type="square";
+  o.frequency.value=notes[i++%notes.length];
+  g.gain.setValueAtTime(.08,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.22);
+  o.connect(g).connect(audio.destination);
+  o.start();o.stop(audio.currentTime+.23);
+ };
+
+ beat();timer=setInterval(beat,240);
 };
-const db=getFirestore(initializeApp({
-  apiKey:"AIzaSyC27kD4MyEsG6nDtei8fAKrzIve5hkdRb0",
-  authDomain:"meta-ai-mangana-solu.firebaseapp.com",
-  projectId:"meta-ai-mangana-solu",
-  storageBucket:"meta-ai-mangana-solu.firebasestorage.app",
-  messagingSenderId:"87693568282",
-  appId:"1:87693568282:web:a24f4fe1e702434a4824a3"
-}));
-const box=document.getElementById("messages");
-const nameInput=document.getElementById("name");
-const textInput=document.getElementById("text");
-nameInput.value=localStorage.getItem("ny-name")||"";
-onSnapshot(
-  query(collection(db,"newyear_messages"),orderBy("createdAt","asc"),limit(200)),
-  snap=>{
-    box.replaceChildren();
-    if(snap.empty){box.textContent="ಮೊದಲ ಸಂದೇಶ ನೀವೇ ಬರೆಯಿರಿ 🎉";return;}
-    snap.forEach(d=>{
-      const m=d.data(),div=document.createElement("div");
-      div.className="msg"+(m.name===nameInput.value.trim()?" me":"");
-      const n=document.createElement("div");
-      n.className="name";n.textContent=m.name||"ಅತಿಥಿ";
-      const t=document.createElement("div");
-      t.className="text";t.textContent=m.text||"";
-      const time=document.createElement("div");
-      time.className="time";
-      time.textContent=m.createdAt?.toDate?
-        m.createdAt.toDate().toLocaleTimeString("kn-IN",
-        {hour:"2-digit",minute:"2-digit"}):"";
-      div.append(n,t,time);box.appendChild(div);
-    });
-    box.scrollTop=box.scrollHeight;
-  },
-  e=>{console.error(e);box.textContent="ಸಂದೇಶ ಲೋಡ್ ಆಗಲಿಲ್ಲ. Firestore Rules ನೋಡಿ.";}
-);
-document.getElementById("form").onsubmit=async e=>{
-  e.preventDefault();
-  const name=nameInput.value.trim(),text=textInput.value.trim();
-  if(!name||!text)return;
-  localStorage.setItem("ny-name",name);textInput.value="";
-  try{
-    await addDoc(collection(db,"newyear_messages"),
-      {name,text,createdAt:serverTimestamp()});
-  }catch(err){
-    console.error(err);textInput.value=text;
-    alert("ಸಂದೇಶ ಹೋಗಲಿಲ್ಲ. Firestore Rules ನೋಡಿ.");
+
+// ADMIN LOGIN
+async function adminLogin(){
+ try{
+  const result=await signInWithPopup(auth,new GoogleAuthProvider());
+
+  if(!isCorrectAdmin(result.user)){
+   await signOut(auth);
+   alert("ಈ Google Account ಗೆ Admin ಅನುಮತಿ ಇಲ್ಲ.");
+   return;
   }
+  $("adminPanel").hidden=false;
+ }catch(error){
+  console.error(error);
+  alert("Login Error: "+error.message);
+ }
+}
+
+$("adminLoginBtn").onclick=()=>{
+ if(isAdmin){
+  $("adminPanel").hidden=!$("adminPanel").hidden;
+ }else{
+  adminLogin();
+ }
 };
+
+onAuthStateChanged(auth,async user=>{
+ isAdmin=isCorrectAdmin(user);
+ $("adminPanel").hidden=!isAdmin;
+ $("adminLoginBtn").textContent=isAdmin?"✅ Admin Settings":"🔐 Admin Login";
+ if(isAdmin)await loadMegaSettings();
+});
+
+$("closeAdminBtn").onclick=()=>{$("adminPanel").hidden=true;};
+
+$("logoutBtn").onclick=async()=>{
+ await signOut(auth);
+ $("adminPanel").hidden=true;
+ alert("Logout ಆಯಿತು");
+};
+
+// IMAGE DISPLAY
+function showMegaImage(link){
+ $("mega").href=link||"#";
+ if(link){
+  $("megaPhoto").src="/api/mega-image?url="+encodeURIComponent(link);
+ }else{
+  $("megaPhoto").removeAttribute("src");
+ }
+}
+
+// LOAD MEGA SETTINGS
+async function loadMegaSettings(){
+ try{
+  const snap=await getDoc(doc(db,"newyear_settings","cornerPhoto"));
+  if(snap.exists()){
+   const data=snap.data();
+   $("megaInput").value=data.megaLink||"";
+   if(data.megaLink)showMegaImage(data.megaLink);
+  }
+ }catch(error){
+  console.error("MEGA Load:",error);
+ }
+}
+
+// SAVE MEGA LINK
+$("saveMegaBtn").onclick=async()=>{
+ if(!isCorrectAdmin(auth.currentUser)){
+  alert("Admin Login ಅಗತ್ಯ");return;
+ }
+
+ const link=$("megaInput").value.trim();
+
+ if(!/^https:\/\/mega\.nz\/file\/[A-Za-z0-9_-]+#[A-Za-z0-9_-]+$/.test(link)){
+  alert("ಸರಿಯಾದ MEGA File Share Link ಹಾಕಿ.");
+  return;
+ }
+
+ try{
+  await setDoc(doc(db,"newyear_settings","cornerPhoto"),{
+   megaLink:link,
+   updatedAt:serverTimestamp()
+  });
+  showMegaImage(link);
+  alert("MEGA Link Save ಆಯಿತು!");
+ }catch(error){
+  console.error(error);
+  alert("Save Error: "+error.message);
+ }
+};
+
+// PHOTO UPLOAD
+$("uploadBtn").onclick=async()=>{
+ const user=auth.currentUser;
+
+ if(!isCorrectAdmin(user)){
+  alert("Admin Login ಅಗತ್ಯ");return;
+ }
+
+ const file=$("photoFile").files[0];
+
+ if(!file){
+  alert("ಮೊದಲು ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ.");
+  return;
+ }
+
+ if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){
+  alert("JPG, PNG, WEBP ಅಥವಾ GIF ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ.");
+  return;
+ }
+
+ if(file.size>2500000){
+  alert("ಫೋಟೋ 2.5 MB ಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.");
+  return;
+ }
+
+ const btn=$("uploadBtn");
+ btn.disabled=true;
+ $("uploadStatus").textContent="ಫೋಟೋ MEGA ಗೆ Upload ಆಗುತ್ತಿದೆ...";
+
+ try{
+  const token=await user.getIdToken();
+
+  const data=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.onerror=()=>reject(new Error("File Read Error"));
+   reader.readAsDataURL(file);
+  });
+
+  const response=await fetch("/api/mega-upload",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+token
+   },
+   body:JSON.stringify({
+    name:file.name,
+    data:data
+   })
+  });
+
+  const result=await response.json();
+
+  if(!response.ok||!result.success){
+   throw new Error(result.error||"Upload Failed");
+  }
+
+  await setDoc(doc(db,"newyear_settings","cornerPhoto"),{
+   megaLink:result.megaLink,
+   fileName:result.fileName,
+   updatedAt:serverTimestamp()
+  });
+
+  $("megaInput").value=result.megaLink;
+  showMegaImage(result.megaLink);
+
+  $("uploadStatus").textContent="✅ MEGA Upload ಯಶಸ್ವಿಯಾಗಿದೆ!";
+  $("photoFile").value="";
+  alert("ಫೋಟೋ Upload ಮತ್ತು Firestore Save ಯಶಸ್ವಿಯಾಗಿದೆ!");
+
+ }catch(error){
+  console.error("Upload Error:",error);
+  $("uploadStatus").textContent="❌ "+error.message;
+  alert("Upload Error: "+error.message);
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+// MESSAGES
+$("name").value=localStorage.getItem("ny-name")||"";
+
+const messagesQuery=query(
+ collection(db,"newyear_messages"),
+ orderBy("createdAt","asc"),
+ limit(200)
+);
+
+onSnapshot(messagesQuery,snap=>{
+ const box=$("messages");
+ box.replaceChildren();
+
+ if(snap.empty){
+  box.textContent="ಮೊದಲ ಸಂದೇಶ ನೀವೇ ಬರೆಯಿರಿ 🎉";
+  return;
+ }
+
+ snap.forEach(d=>{
+  const m=d.data();
+  const div=document.createElement("div");
+  div.className="msg"+(m.name===$("name").value.trim()?" me":"");
+
+  const n=document.createElement("div");
+  n.className="name";
+  n.textContent=m.name||"ಅತಿಥಿ";
+
+  const t=document.createElement("div");
+  t.className="text";
+  t.textContent=m.text||"";
+
+  const time=document.createElement("div");
+  time.className="time";
+  time.textContent=m.createdAt?.toDate
+   ?m.createdAt.toDate().toLocaleTimeString("kn-IN",{
+      hour:"2-digit",minute:"2-digit"
+    })
+   :"";
+
+  div.append(n,t,time);
+  box.appendChild(div);
+ });
+
+ box.scrollTop=box.scrollHeight;
+
+},error=>{
+ console.error(error);
+ $("messages").textContent="ಸಂದೇಶ ಲೋಡ್ ಆಗಲಿಲ್ಲ. Firestore Rules ನೋಡಿ.";
+});
+
+// SEND MESSAGE
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const name=$("name").value.trim();
+ const text=$("messageText").value.trim();
+
+ if(!name||!text)return;
+
+ localStorage.setItem("ny-name",name);
+
+ const btn=$("send");
+ btn.disabled=true;
+
+ try{
+  await addDoc(collection(db,"newyear_messages"),{
+   name,
+   text,
+   createdAt:serverTimestamp()
+  });
+  $("messageText").value="";
+ }catch(error){
+  console.error(error);
+  alert("ಸಂದೇಶ ಹೋಗಲಿಲ್ಲ. Firestore Rules ನೋಡಿ.");
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+console.log("New Year Firebase Connected!");
+
 </script>
 </body>
 </html>
