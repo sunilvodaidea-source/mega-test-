@@ -21,8 +21,7 @@ h1{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:13px}
 .text{white-space:pre-wrap}.time{text-align:right;color:#667781;font-size:11px}
 form{display:flex;gap:8px;padding:10px;background:#f0f2f5}
 input{border:0;border-radius:20px;padding:11px 14px;outline:none;min-width:0}
-#name{width:28%}#text{flex:1}
-button{border:0;cursor:pointer}
+#name{width:28%}#text{flex:1}button{border:0;cursor:pointer}
 #send{width:44px;height:44px;border-radius:50%;background:#00a884;color:#fff;flex:none}
 #music{position:fixed;z-index:5;left:12px;bottom:72px;border-radius:24px;padding:10px 14px;background:#111;color:#fff;font-weight:700}
 #mega{position:fixed;z-index:5;top:10px;right:10px;text-align:center;text-decoration:none;color:#fff;font-weight:900}
@@ -33,10 +32,8 @@ button{border:0;cursor:pointer}
 </head>
 <body>
 <a id="mega" href="#" target="_blank" rel="noopener">
-<div id="megaPhoto">MEGA</div><span>Corner MEGA</span>
-</a>
+<div id="megaPhoto">MEGA</div><span>Corner MEGA</span></a>
 <button id="music">🎵 ಡಿಸ್ಕೋ ಮ್ಯೂಜಿಕ್</button>
-
 <div class="app">
 <header><h1>ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು 🎉🪩</h1>
 <p>ನಿಮ್ಮ ಹೆಸರು ಹಾಕಿ, ಎಲ್ಲರಿಗೂ ಸಂದೇಶ ಬರೆಯಿರಿ</p></header>
@@ -47,15 +44,16 @@ button{border:0;cursor:pointer}
 <button id="send">➤</button>
 </form>
 </div>
-
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp,limit}
 from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* ಇಲ್ಲಿ ನೀನು ಹಾಕು ಮಾಸ್ಟರ್ */
-const MEGA_LINK="#";
-const MEGA_PHOTO="";
+const ADMIN_EMAIL="sunilvodaidea@gmail.com";
+const ADMIN_UID="MF3SHb6Zl9TeSkiU6EFucHwh2p03";
+const MEGA_LINK="https://shree-nudi.vercel.app/";
+const MEGA_PHOTO="mega.jpg";
+console.log("Admin:",ADMIN_EMAIL,ADMIN_UID);
 
 document.getElementById("mega").href=MEGA_LINK;
 const mp=document.getElementById("megaPhoto");
@@ -67,7 +65,6 @@ if(MEGA_PHOTO.trim()){
   };
   test.src=MEGA_PHOTO.trim();
 }
-
 for(let i=0;i<45;i++){
   const s=document.createElement("div");
   s.className="s";s.textContent="✦";
@@ -85,7 +82,6 @@ for(let i=0;i<6;i++){
   b.style.animationDelay=-i*2+"s";
   document.body.appendChild(b);
 }
-
 let audio,timer,playing=false;
 document.getElementById("music").onclick=()=>{
   if(!audio)audio=new AudioContext();
@@ -93,8 +89,7 @@ document.getElementById("music").onclick=()=>{
   document.getElementById("music").textContent=
     playing?"⏸️ ಮ್ಯೂಜಿಕ್ ನಿಲ್ಲಿಸಿ":"🎵 ಡಿಸ್ಕೋ ಮ್ಯೂಜಿಕ್";
   if(!playing){clearInterval(timer);return;}
-  const notes=[261.6,329.6,392,523.3,392,329.6];
-  let i=0;
+  const notes=[261.6,329.6,392,523.3,392,329.6];let i=0;
   const beat=()=>{
     const o=audio.createOscillator(),g=audio.createGain();
     o.type="square";o.frequency.value=notes[i++%notes.length];
@@ -105,7 +100,6 @@ document.getElementById("music").onclick=()=>{
   };
   beat();timer=setInterval(beat,240);
 };
-
 const db=getFirestore(initializeApp({
   apiKey:"AIzaSyC27kD4MyEsG6nDtei8fAKrzIve5hkdRb0",
   authDomain:"meta-ai-mangana-solu.firebaseapp.com",
@@ -114,12 +108,10 @@ const db=getFirestore(initializeApp({
   messagingSenderId:"87693568282",
   appId:"1:87693568282:web:a24f4fe1e702434a4824a3"
 }));
-
 const box=document.getElementById("messages");
 const nameInput=document.getElementById("name");
 const textInput=document.getElementById("text");
 nameInput.value=localStorage.getItem("ny-name")||"";
-
 onSnapshot(
   query(collection(db,"newyear_messages"),orderBy("createdAt","asc"),limit(200)),
   snap=>{
@@ -143,13 +135,11 @@ onSnapshot(
   },
   e=>{console.error(e);box.textContent="ಸಂದೇಶ ಲೋಡ್ ಆಗಲಿಲ್ಲ. Firestore Rules ನೋಡಿ.";}
 );
-
 document.getElementById("form").onsubmit=async e=>{
   e.preventDefault();
   const name=nameInput.value.trim(),text=textInput.value.trim();
   if(!name||!text)return;
-  localStorage.setItem("ny-name",name);
-  textInput.value="";
+  localStorage.setItem("ny-name",name);textInput.value="";
   try{
     await addDoc(collection(db,"newyear_messages"),
       {name,text,createdAt:serverTimestamp()});
