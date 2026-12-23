@@ -279,10 +279,62 @@ $("logoutBtn").onclick=async()=>{
 };
 
 // IMAGE DISPLAY
-function showMegaImage(link){
- $("mega").href=link||"#";
- $("megaPhoto").removeAttribute("src");
- $("megaPhoto").alt="🎉 MEGA";
+const megaBlobCache = new Map();
+
+async function showMegaImage(link){
+ const img = $("megaPhoto");
+ $("mega").href = link || "#";
+
+ if(!link){
+  img.removeAttribute("src");
+  return;
+ }
+
+ try{
+  img.alt = "ಫೋಟೋ ಲೋಡ್ ಆಗುತ್ತಿದೆ...";
+
+  if(megaBlobCache.has(link)){
+   img.src = megaBlobCache.get(link);
+   return;
+  }
+
+  const MegaLib = window.mega;
+
+  if(!MegaLib || !MegaLib.File){
+   throw new Error("MEGA Library ಲೋಡ್ ಆಗಿಲ್ಲ");
+  }
+
+  const file = MegaLib.File.fromURL(link);
+  await file.loadAttributes();
+
+  const data = await file.downloadBuffer();
+
+  const ext = (file.name || "")
+   .split(".").pop().toLowerCase();
+
+  const mimeMap = {
+   jpg:"image/jpeg",
+   jpeg:"image/jpeg",
+   png:"image/png",
+   webp:"image/webp",
+   gif:"image/gif"
+  };
+
+  const blob = new Blob([data],{
+   type:mimeMap[ext] || "image/jpeg"
+  });
+
+  const imageUrl = URL.createObjectURL(blob);
+
+  megaBlobCache.set(link,imageUrl);
+  img.src = imageUrl;
+
+  console.log("✅ MEGA Photo Loaded!");
+
+ }catch(error){
+  console.error("MEGA Photo Error:",error);
+  img.alt = "MEGA Photo Error";
+ }
 }
 
 // LOAD MEGA SETTINGS
