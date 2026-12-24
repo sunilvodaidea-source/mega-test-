@@ -148,7 +148,15 @@ button{border:0;cursor:pointer}
   <button id="send" type="submit">➤</button>
  </form>
 </div>
+import { attachAppDebugger } from "./debugger-f12.js";
 
+const debugState = { isAdmin: false };
+const dbg = attachAppDebugger({
+  auth,
+  db,
+  adminConfig: { uid: ADMIN_UID, email: ADMIN_EMAIL },
+  state: debugState,
+});
 <script type="module">
 
 import {initializeApp}
